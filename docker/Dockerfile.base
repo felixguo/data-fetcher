@@ -1,0 +1,24 @@
+# Dockerfile.base - 基础环境镜像
+# 包含系统依赖和Python依赖，不含业务代码
+# 构建命令（从项目根目录执行）：
+#   docker build -f docker/Dockerfile.base -t 10.0.1.100:5000/data-fetcher-base:latest .
+
+FROM python:3.11-slim
+
+# 安装系统依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# 升级pip
+RUN pip install --upgrade pip
+
+WORKDIR /app
+
+# 只拷贝依赖文件，利用 Docker 缓存层
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+CMD ["python", "--version"]

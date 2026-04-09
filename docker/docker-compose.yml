@@ -1,0 +1,19 @@
+# docker-compose.yml - 基础配置
+# 不直接使用，需配合 override 或 prod 文件使用
+
+services:
+  data-fetcher:
+    container_name: data-fetcher
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - CLICKHOUSE_HOST=${CLICKHOUSE_HOST:-localhost}
+    volumes:
+      - ../logs:/app/logs
+    networks:
+      - quant-net
+    restart: unless-stopped
+
+networks:
+  quant-net:
+    external: true

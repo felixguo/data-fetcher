@@ -1,0 +1,43 @@
+# Data-Fetcher 全局配置
+
+# 系统配置
+system:
+  name: "quant-data-fetcher"
+  log_level: INFO
+
+# 数据管道配置
+pipeline:
+  buffer_size: 1000        # 缓冲区大小
+  flush_interval: 5.0      # 自动刷新间隔(秒)
+
+# 健康度监控配置
+health_check:
+  interval: 30             # 健康检查间隔(秒)
+
+# 数据源模块配置
+providers:
+  tushare_stocks:
+    type: "tushare"
+    enabled: true
+    token: "ab64214cee604266631006c89f6b0b5dffa4c661b3d59f4fe3ea50d8"
+    symbols:
+      - "000001.SZ"        # 平安银行
+      - "000002.SZ"        # 万科A
+      - "600000.SH"        # 浦发银行
+    freq: "D"               # D=日线, W=周线, M=月线
+    exchange: "SZ"
+    interval: 60            # 采集间隔(秒)
+    retry_delay: 5          # 重试延迟(秒)
+    max_retries: 3          # 最大重试次数
+
+# 数据存储配置
+storage:
+  clickhouse:
+    enabled: true
+    host: "10.0.6.100"
+    port: 8123
+    database: "quant_data"
+    username: "default"
+    password: ""
+    table_name: "stock_kline"
+    create_table: true      # 自动创建表

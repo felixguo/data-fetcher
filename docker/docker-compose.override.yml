@@ -1,0 +1,13 @@
+# docker-compose.override.yml - 测试/开发环境
+# docker compose up 时自动加载，无需手动指定
+# 使用基础镜像 + 挂载代码，无需重新 build
+
+services:
+  data-fetcher:
+    image: 10.0.1.100:5000/data-fetcher-base:latest
+    volumes:
+      - ../:/app                  # 挂载项目根目录，代码修改即时生效
+      - /app/venv                 # 排除本地 venv
+    command: ["python", "main.py"]
+    environment:
+      - LOG_LEVEL=DEBUG
